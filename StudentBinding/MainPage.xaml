@@ -1,0 +1,83 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="StudentBinding.MainPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30,0" Spacing="25">
+           
+            <!--  תמונת פרופיל  -->
+            <Image Source="{Binding DisplayedStudent.profile}" 
+       WidthRequest="100" 
+       HeightRequest="70" 
+        />
+            <Image
+                x:Name="profile"
+                Aspect="AspectFit"
+                HeightRequest="185"
+                SemanticProperties.Description="Student profile image"
+                Source="{Binding profile}" />      
+
+            <!--  שם התלמיד  -->
+            <Label
+                x:Name="name"
+                FontAttributes="Bold"
+                FontSize="32"
+                HorizontalOptions="Center"
+                HorizontalTextAlignment="Center"
+                SemanticProperties.HeadingLevel="Level1"
+                Text="{Binding name}"
+                TextColor="MidnightBlue" />
+
+            <!--  גיל  -->
+            <Label
+                x:Name="age"
+                FontSize="24"
+                HorizontalOptions="Center"
+                HorizontalTextAlignment="Center"
+                SemanticProperties.Description="Student age"
+                SemanticProperties.HeadingLevel="Level2"
+                Text="{Binding age}"
+                TextColor="MidnightBlue" />
+
+            <!--  תאריך לידה  -->
+            <DatePicker Date="{Binding DisplayedStudent.birthdate,Mode=TwoWay}" 
+            Format="dd/MM/yyyy" />
+            <DatePicker
+                x:Name="birthdate"
+                Date="{Binding birthdate}"
+                FontSize="24"
+                HorizontalOptions="Center"
+                SemanticProperties.Description="Student birth date"
+                TextColor="MidnightBlue" />
+
+            <!--  כתובת מייל  -->
+            <Label
+                 x:Name="email"
+                FontSize="24"
+                HorizontalOptions="Center"
+                HorizontalTextAlignment="Center"
+                SemanticProperties.Description="Student email address"
+                Text="{Binding email}"
+                TextColor="MidnightBlue" />
+
+            <!--  טלפון  -->
+            <Label
+                x:Name="phone"
+                FontSize="24"
+                HorizontalOptions="Center"
+                HorizontalTextAlignment="Center"
+                SemanticProperties.Description="Student phone number"
+                Text="{Binding phonenumber}"
+                TextColor="MidnightBlue" />
+            <Button Text="עדכן תאריך לידה" />
+            <Button Text="שנה נתוני סטודנט" 
+                    Clicked="SwapOnClick"
+                    BackgroundColor="Blue"
+                    TextColor="White"
+                  />
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
